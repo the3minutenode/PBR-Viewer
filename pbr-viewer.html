@@ -179,7 +179,10 @@
                     tex.repeat.set(currentTiling, currentTiling);
                     tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
                     
-                    if (type === 'map') material.map = tex;
+                    if (type === 'map') {
+                        tex.colorSpace = THREE.SRGBColorSpace;
+                        material.map = tex;
+                    }
                     if (type === 'normalMap') material.normalMap = tex;
                     if (type === 'roughnessMap') material.roughnessMap = tex;
                     if (type === 'metalnessMap') material.metalnessMap = tex;
